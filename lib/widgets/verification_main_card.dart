@@ -64,6 +64,36 @@ class VerificationMainCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
+              // Server Selection Dropdown
+              Container(width: double.infinity,
+              decoration: BoxDecoration(
+                color: const Color.fromARGB(255, 255, 217, 135),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.grey.shade300),
+              ),
+                child: DropdownMenuFormField<ServerLocation>(
+                  expandedInsets: const EdgeInsets.symmetric(horizontal: 0),
+                  initialSelection: provider.selectedServer,
+                  label: const Text('Server Location'),
+                  dropdownMenuEntries: const [
+                    DropdownMenuEntry<ServerLocation>(
+                      value: ServerLocation.spain,
+                      label: 'Spain',
+                    ),
+                    DropdownMenuEntry<ServerLocation>(
+                      value: ServerLocation.portugal,
+                      label: 'Portugal',
+                    ),
+                  ],
+                  onSelected: (ServerLocation? server) {
+                    if (server != null) {
+                      provider.setSelectedServer(server);
+                    }
+                  },
+                ),
+              ),
+              SizedBox(height: 16),
+
               // Verify Selfie Button
               if (!isDisabled) ...[
                 VerifyButton(

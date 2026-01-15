@@ -6,15 +6,31 @@ import '../models/verification_response.dart';
 /// API service for communicating with the JEKI server.
 /// Matches the Chrome extension's fetch logic.
 class ApiService {
-  static const String baseUrl =
+  static const String baseUrlSpain =
       'https://jeki-server-bf57c4cb602a.herokuapp.com';
+  static const String baseUrlPortugal =
+      'https://www.blsspainmorocco.net/MAR/bls/doorstepservice';
+  
   static const int maxRetries = 3;
   // Extension fetchCem uses retryDelay: 0x4b0 (1200ms)
   static const int fetchCemRetryDelayMs = 1200;
 
   final http.Client _client;
+  String _baseUrl;
 
-  ApiService({http.Client? client}) : _client = client ?? http.Client();
+  ApiService({
+    http.Client? client,
+    String? baseUrl,
+  })  : _client = client ?? http.Client(),
+        _baseUrl = baseUrl ?? baseUrlSpain;
+
+  /// Get current base URL
+  String get baseUrl => _baseUrl;
+
+  /// Update base URL
+  void setBaseUrl(String url) {
+    _baseUrl = url;
+  }
 
   /// Fetches customer data by application ID (cem).
   /// Matches extension's fetchCem action.

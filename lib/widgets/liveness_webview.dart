@@ -18,6 +18,7 @@ class LivenessWebView extends StatefulWidget {
   final String? ip;
   final String? userAgent;
   final Map<String, dynamic>? proxy;
+  final String webViewUrl;
 
   /// Called when verification completes successfully with the full result.
   final Function(LivenessResult) onSuccess;
@@ -33,6 +34,7 @@ class LivenessWebView extends StatefulWidget {
     this.ip,
     this.userAgent,
     this.proxy,
+    required this.webViewUrl,
     required this.onSuccess,
     required this.onError,
   });
@@ -416,7 +418,7 @@ class _LivenessWebViewState extends State<LivenessWebView> {
             InAppWebView(
             initialUrlRequest: URLRequest(
               url: WebUri(
-                'https://www.blsspainmorocco.net/MAR/bls/doorstepservice',
+               widget.webViewUrl,
               ),
               headers: widget.ip != null
                   ? {'X-Forwarded-For': widget.ip!.trim()}
@@ -479,7 +481,14 @@ class _LivenessWebViewState extends State<LivenessWebView> {
               }
             },
             onLoadStop: (controller, url) {
-              if (url.toString().contains('doorstepservice') && !_sdkInjected) {
+              // Check if URL matches the selected server URL and SDK not yet injected
+              final urlString = url.toString();
+              final shouldInject = (urlString.contains('doorstepservice') ||
+                      urlString.contains('blsspainmorocco') ||
+                      urlString.startsWith(widget.webViewUrl)) &&
+                  !_sdkInjected;
+              
+              if (shouldInject) {
                 _sdkInjected = true;
 
                 final jsLogic = _buildJavaScriptLogic(

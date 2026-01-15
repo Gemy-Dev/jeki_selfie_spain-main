@@ -26,7 +26,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
   void initState() {
     super.initState();
     _applicationIdController = TextEditingController(
-      text: '68e98d3888e97a9b76f42efc',
+      text: '68e98eea88e97a9b76f43179',
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _listenToDeepLinks();
@@ -53,6 +53,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
   void _showErrorDialog(String message) {
     CustomSnackBar.showError(context, message: message);
   }
+
+   
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +139,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
           ip: provider.currentSession!.ip,
           userAgent: provider.currentSession!.userAgent,
           proxy: provider.currentSession!.proxy,
+          webViewUrl: provider.currentWebViewUrl,
           onSuccess: (LivenessResult result) =>
               _handleVerificationSuccess(context, provider, result, l10n),
           onError: (LivenessResult result) =>

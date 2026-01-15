@@ -5,6 +5,12 @@ import '../services/api_service.dart';
 import '../services/storage_service.dart';
 import '../services/camera_service.dart';
 
+/// Server selection enum
+enum ServerLocation {
+  spain,
+  portugal,
+}
+
 /// Provider for verification state management.
 /// Mirrors the Chrome extension's background.js logic.
 class VerificationProvider extends ChangeNotifier {
@@ -19,6 +25,7 @@ class VerificationProvider extends ChangeNotifier {
   String? _capturedImagePath;
   String? _capturedImageBase64;
   List<Map<String, dynamic>> _verificationHistory = [];
+  ServerLocation _selectedServer = ServerLocation.spain;
 
   VerificationProvider({
     required ApiService apiService,
@@ -37,6 +44,39 @@ class VerificationProvider extends ChangeNotifier {
   String? get capturedImagePath => _capturedImagePath;
   String? get capturedImageBase64 => _capturedImageBase64;
   List<Map<String, dynamic>> get verificationHistory => _verificationHistory;
+  ServerLocation get selectedServer => _selectedServer;
+  
+  /// Get current server base URL
+  String get currentServerUrl {
+    switch (_selectedServer) {
+      case ServerLocation.spain:
+        return ApiService.baseUrlSpain;
+      case ServerLocation.portugal:
+        return ApiService.baseUrlPortugal;
+    }
+  }
+  
+  /// Get current server WebView URL
+  String get currentWebViewUrl {
+    switch (_selectedServer) {
+      case ServerLocation.spain:
+        return ApiService.baseUrlSpain;
+      case ServerLocation.portugal:
+        return ApiService.baseUrlPortugal;
+    }
+  }
+  
+  /// Update selected server
+  void setSelectedServer(ServerLocation server) {
+    if (_selectedServer != server) {
+      _selectedServer = server;
+      _apiService.setBaseUrl(currentServerUrl);
+      // Reset current session when server changes
+      _currentSession = null;
+      _lastVerificationResponse = null;
+      notifyListeners();
+    }
+  }
 
   Future<void> init() async {
     _currentSession = await _storageService.getUserSession();
