@@ -1,0 +1,53 @@
+{
+  "name": "Jeki Selfie Spain",
+  "version": "3.0.1",
+  "manifest_version": 3,
+  "description": "Verify Liveness Spain",
+  "author": {
+    "name": "SAMI",
+    "email": "JEKI SAMI"
+  },
+  "action": {
+    "default_title": "Bypass"
+  },
+  "background": {
+    "service_worker": "/js/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "gcm",
+    "tts",
+    "privacy",
+    "storage",
+    "activeTab",
+    "proxy",
+    "browsingData",
+    "webNavigation",
+    "notifications",
+    "webRequest",
+    "webRequestAuthProvider",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "declarativeNetRequestFeedback",
+    "scripting",
+    "cookies",
+    "management",
+    "tabCapture"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/jquery.min.js", "assets/bootstrap.min.css"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "16": "/images/icon.png",
+    "32": "/images/icon.png",
+    "48": "/images/icon.png"
+  }
+}
